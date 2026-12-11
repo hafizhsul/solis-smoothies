@@ -1,0 +1,2172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solis — Sun-Pressed Fruit Smoothies</title>
+    <meta name="description" content="Solis — Cold-pressed, sun-ripened real fruit smoothies." />
+    <meta property="og:title" content="Solis — Sun-Pressed Fruit Smoothies" />
+    <meta property="og:description" content="Solis — Cold-pressed, sun-ripened real fruit smoothies." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-700.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600-italic.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jakarta-var.woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      href="https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png"
+    />
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('/fonts/fraunces-700.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 600;
+        font-display: swap;
+        src: url('/fonts/fraunces-600-italic.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('/fonts/jakarta-var.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      :root {
+        --u: 1px;
+        --fy: 0px;
+        --n: clamp(0.5px, min(100vw / 1440, 100vh / 900), 1.3px);
+        --ink-ivory: #FFFDF7;
+        --paper-cream: #FBF7F0;
+        --ui-shadow: 0 1px 8px rgba(32, 20, 14, 0.22);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background-color: #7D568C;
+        color: var(--ink-ivory);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        touch-action: pan-y;
+      }
+
+      /* Full-viewport stage */
+      .stage {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        visibility: hidden;
+        z-index: 0;
+        will-change: clip-path;
+      }
+
+      .slide.is-active {
+        visibility: visible;
+        z-index: 2;
+      }
+
+      /* Subtle sunlit warmth vignette per slide for editorial depth */
+      .slide::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 44%,
+          rgba(255, 250, 238, 0.14) 0%,
+          rgba(255, 250, 238, 0) 56%,
+          rgba(24, 14, 18, 0.14) 100%
+        );
+        pointer-events: none;
+      }
+
+      /* 1440 x 900 design frame */
+      .frame {
+        position: absolute;
+        width: calc(1440 * var(--u));
+        height: calc(900 * var(--u));
+        left: calc(50% - 720 * var(--u));
+        top: calc(50% - 450 * var(--u) + var(--fy));
+        overflow: visible;
+      }
+
+      .layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .layer-word {
+        z-index: 1;
+      }
+
+      .layer-shadow {
+        z-index: 2;
+      }
+
+      .layer-bottle {
+        z-index: 3;
+      }
+
+      .layer-fruit {
+        z-index: 4;
+      }
+
+      .layer-corner {
+        z-index: 5;
+      }
+
+      /* Giant editorial serif flavour word */
+      .word {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 700;
+        font-variation-settings: 'opsz' 144, 'SOFT' 100;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--ink-ivory);
+      }
+
+      /* Floor shadows */
+      .shadow {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(28, 16, 36, 0.28), transparent);
+        filter: blur(calc(4 * var(--u)));
+      }
+
+      /* Bottle & bespoke Solis oval label */
+      .bottle {
+        position: absolute;
+        background-repeat: no-repeat;
+      }
+
+      .bottle-label {
+        position: absolute;
+        left: calc(621 * var(--u));
+        top: calc(277 * var(--u));
+        width: calc(206 * var(--u));
+        height: calc(334 * var(--u));
+        border-radius: 50% / 36%;
+        background: var(--paper-cream);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: calc(26 * var(--u)) calc(20 * var(--u)) calc(28 * var(--u));
+        text-align: center;
+        overflow: hidden;
+        box-shadow:
+          0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(28, 16, 10, 0.14),
+          inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, 0.65);
+      }
+
+      /* Subtle letterpress inner hairline ring */
+      .bottle-label::before {
+        content: '';
+        position: absolute;
+        inset: calc(7 * var(--u));
+        border-radius: 50% / 36%;
+        border: calc(1 * var(--u)) solid var(--label-rule, rgba(90, 45, 108, 0.2));
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Realistic 3D cylindrical studio lighting wrap over the label */
+      .bottle-label::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          90deg,
+          rgba(32, 18, 12, 0.17) 0%,
+          rgba(255, 255, 255, 0.22) 19%,
+          rgba(255, 255, 255, 0.04) 44%,
+          rgba(32, 18, 12, 0.04) 74%,
+          rgba(32, 18, 12, 0.22) 100%
+        );
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .label-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(3 * var(--u));
+      }
+
+      .label-kicker {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-weight: 600;
+        font-size: calc(7.5 * var(--u));
+        letter-spacing: 0.22em;
+        color: var(--label-muted, #6E5875);
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .label-brand {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 700;
+        font-variation-settings: 'opsz' 72, 'SOFT' 100;
+        font-size: calc(36 * var(--u));
+        letter-spacing: -0.03em;
+        line-height: 0.94;
+        color: var(--label-accent, #5C2F6E);
+      }
+
+      .label-divider {
+        width: calc(44 * var(--u));
+        height: calc(1 * var(--u));
+        background: var(--label-rule, rgba(92, 47, 110, 0.28));
+        margin-top: calc(3 * var(--u));
+      }
+
+      .label-vignette {
+        position: relative;
+        z-index: 2;
+        width: calc(122 * var(--u));
+        height: calc(92 * var(--u));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .label-vignette-shadow {
+        position: absolute;
+        bottom: calc(4 * var(--u));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(86 * var(--u));
+        height: calc(14 * var(--u));
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(40, 22, 18, 0.22), transparent);
+        filter: blur(calc(3 * var(--u)));
+      }
+
+      .label-fruit {
+        position: absolute;
+        background-repeat: no-repeat;
+      }
+
+      .label-bottom {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(4 * var(--u));
+      }
+
+      .label-flavour {
+        font-family: 'Fraunces', Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: calc(19 * var(--u));
+        letter-spacing: -0.01em;
+        line-height: 1;
+        color: var(--label-accent, #5C2F6E);
+      }
+
+      .label-notes {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-weight: 600;
+        font-size: calc(7 * var(--u));
+        letter-spacing: 0.1em;
+        line-height: 1.38;
+        color: #4A3E3A;
+        max-width: calc(136 * var(--u));
+        text-transform: uppercase;
+      }
+
+      .label-volume {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-weight: 600;
+        font-size: calc(8.5 * var(--u));
+        letter-spacing: 0.18em;
+        color: var(--label-muted, #6E5875);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Floating fruit sprites */
+      .piece {
+        position: absolute;
+      }
+
+      .piece.is-mirrored {
+        transform: scaleX(-1);
+      }
+
+      .piece.is-corner {
+        filter: blur(calc(9 * var(--u)));
+      }
+
+      .piece-inner {
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+        transform: rotate(var(--rot, 0deg));
+        animation: bob var(--bob-dur, 4s) ease-in-out var(--bob-delay, 0s) infinite alternate;
+        will-change: transform;
+      }
+
+      @keyframes bob {
+        from {
+          transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--rot, 0deg) - 3deg));
+        }
+        to {
+          transform: translateY(calc(7 * var(--u))) rotate(calc(var(--rot, 0deg) + 3deg));
+        }
+      }
+
+      /* Fixed UI overlay */
+      .ui {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        color: var(--ink-ivory);
+      }
+
+      :where(.ui a, .ui button) {
+        pointer-events: auto;
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        margin: 0;
+        padding: 0;
+        cursor: pointer;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .ui a:focus-visible,
+      .ui button:focus-visible {
+        outline: 2px solid rgba(255, 253, 247, 0.9);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      /* 3-zone header row */
+      .nav {
+        position: absolute;
+        left: calc(50 * var(--n));
+        right: calc(50 * var(--n));
+        top: calc(26 * var(--n));
+        height: calc(50 * var(--n));
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 700;
+        font-variation-settings: 'opsz' 72, 'SOFT' 100;
+        font-size: calc(46 * var(--n));
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-shadow: var(--ui-shadow);
+        white-space: nowrap;
+      }
+
+      .tabs {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: calc(76 * var(--n));
+        font-weight: 500;
+        font-size: calc(19 * var(--n));
+        letter-spacing: 0.01em;
+        text-shadow: var(--ui-shadow);
+      }
+
+      .ui .tab {
+        padding: calc(6 * var(--n)) 0;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+      }
+
+      .ui .tab:hover,
+      .ui .account button:hover,
+      .ui .shop-now:hover,
+      .ui .arrow:hover {
+        opacity: 0.82;
+      }
+
+      .tab-underline {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 2 * var(--n));
+        height: 2px;
+        width: 0;
+        border-radius: 2px;
+        background: var(--ink-ivory);
+        pointer-events: none;
+        transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+          width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      .account {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: calc(20 * var(--n));
+        font-weight: 500;
+        font-size: calc(19 * var(--n));
+        text-shadow: var(--ui-shadow);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .account .sep {
+        opacity: 0.7;
+        user-select: none;
+      }
+
+      /* Bottom controls */
+      .ui .shop-now {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(36 * var(--n));
+        font-weight: 600;
+        font-size: calc(18 * var(--n));
+        letter-spacing: 0.22em;
+        padding: calc(11 * var(--n)) calc(22 * var(--n));
+        white-space: nowrap;
+        text-shadow: var(--ui-shadow);
+        border-bottom: 1.5px solid rgba(255, 253, 247, 0.6);
+        transition: opacity 0.2s ease, border-color 0.2s ease;
+      }
+
+      .ui .shop-now:hover {
+        border-color: var(--ink-ivory);
+      }
+
+      .ui .arrow {
+        position: absolute;
+        bottom: calc(30 * var(--n));
+        width: calc(52 * var(--n));
+        height: calc(52 * var(--n));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .ui .arrow-prev {
+        left: calc(36 * var(--n));
+      }
+
+      .ui .arrow-next {
+        right: calc(36 * var(--n));
+      }
+
+      .ui .arrow-prev:hover {
+        transform: translateX(-3px);
+      }
+
+      .ui .arrow-next:hover {
+        transform: translateX(3px);
+      }
+
+      .arrow svg {
+        width: calc(28 * var(--n));
+        height: calc(28 * var(--n));
+        display: block;
+      }
+
+      /* Opening sequence states */
+      html.intro-pending .slide[data-flavour="berry"] .layer-word {
+        transform: translate3d(calc(0.40 * 1440 * var(--u)), 0, 0);
+      }
+
+      html.intro-pending .slide[data-flavour="berry"] .layer-shadow {
+        transform: translate3d(calc(0.30 * 1440 * var(--u)), 0, 0);
+      }
+
+      html.intro-pending .slide[data-flavour="berry"] .layer-bottle {
+        transform: translate3d(calc(0.15 * 1440 * var(--u)), 0, 0);
+      }
+
+      html.intro-pending .slide[data-flavour="berry"] .layer-fruit {
+        transform: translate3d(calc(0.55 * 1440 * var(--u)), 0, 0);
+      }
+
+      html.intro-pending .slide[data-flavour="berry"] .layer-corner {
+        transform: translate3d(calc(0.75 * 1440 * var(--u)), 0, 0);
+      }
+
+      html.intro-pending .ui-reveal {
+        opacity: 0;
+        translate: 0 14px;
+      }
+
+      html.intro-play .slide[data-flavour="berry"] .layer {
+        transition: transform 900ms cubic-bezier(0.22, 0.8, 0.3, 1) 0ms;
+      }
+
+      html.intro-play .ui-reveal {
+        transition: opacity 1000ms cubic-bezier(0.22, 0.8, 0.3, 1),
+          translate 1000ms cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+
+      html.intro-play .logo {
+        transition-delay: 250ms;
+      }
+
+      html.intro-play .tabs {
+        transition-delay: 330ms;
+      }
+
+      html.intro-play .account {
+        transition-delay: 410ms;
+      }
+
+      html.intro-play .arrow-prev {
+        transition-delay: 490ms;
+      }
+
+      html.intro-play .shop-now {
+        transition-delay: 570ms;
+      }
+
+      html.intro-play .arrow-next {
+        transition-delay: 650ms;
+      }
+
+      /* Slide-over editorial drawers (Shop, Cart, Join) */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: rgba(24, 15, 22, 0.42);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease;
+      }
+
+      .drawer-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        width: min(440px, 100vw);
+        background: #FBF7F0;
+        color: #261E1B;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: -12px 0 40px rgba(20, 12, 10, 0.18);
+      }
+
+      .drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px 20px;
+        border-bottom: 1px solid rgba(38, 30, 27, 0.1);
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+        color: #261E1B;
+      }
+
+      .drawer-close {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: none;
+        color: #261E1B;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: background-color 150ms ease;
+      }
+
+      .drawer-close:hover {
+        background: rgba(38, 30, 27, 0.06);
+      }
+
+      .drawer-close:focus-visible {
+        outline: 2px solid #261E1B;
+        outline-offset: 2px;
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .drawer-footer {
+        padding: 20px 28px 28px;
+        border-top: 1px solid rgba(38, 30, 27, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .shop-meta {
+        font-size: 13px;
+        color: #6B5D57;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .shop-heading {
+        margin: 0;
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 700;
+        font-size: 32px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #261E1B;
+      }
+
+      .shop-desc {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #4E423D;
+      }
+
+      .pack-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .pack-btn {
+        padding: 14px 16px;
+        border: 1px solid rgba(38, 30, 27, 0.16);
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #261E1B;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-family: inherit;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .pack-btn[aria-pressed="true"] {
+        border-color: #261E1B;
+        background: #F3EBE0;
+      }
+
+      .pack-btn strong {
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .pack-btn span {
+        font-size: 13px;
+        color: #6B5D57;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .spec-list {
+        margin: 0;
+        padding: 16px 0 0;
+        list-style: none;
+        border-top: 1px solid rgba(38, 30, 27, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        color: #4E423D;
+      }
+
+      .spec-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .spec-list span:last-child {
+        font-weight: 600;
+        color: #261E1B;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .primary-btn {
+        width: 100%;
+        padding: 15px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #261E1B;
+        color: #FFFDF7;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+        transition: opacity 150ms ease;
+      }
+
+      .primary-btn:hover {
+        opacity: 0.9;
+      }
+
+      .primary-btn:focus-visible {
+        outline: 2px solid #261E1B;
+        outline-offset: 2px;
+      }
+
+      .cart-empty {
+        padding: 40px 0;
+        text-align: center;
+        color: #6B5D57;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(38, 30, 27, 0.08);
+      }
+
+      .cart-item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .cart-item-title {
+        font-weight: 600;
+        font-size: 15px;
+        color: #261E1B;
+      }
+
+      .cart-item-sub {
+        font-size: 13px;
+        color: #6B5D57;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .qty-btn {
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(38, 30, 27, 0.2);
+        border-radius: 6px;
+        background: #FFFFFF;
+        color: #261E1B;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .subtotal-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 16px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #4E423D;
+      }
+
+      .field-group input {
+        padding: 12px 14px;
+        border: 1px solid rgba(38, 30, 27, 0.22);
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #261E1B;
+        font-family: inherit;
+        font-size: 15px;
+      }
+
+      .field-group input:focus {
+        outline: 2px solid #261E1B;
+        outline-offset: 1px;
+      }
+
+      .form-feedback {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #365C32;
+        font-weight: 500;
+      }
+
+      .form-error {
+        margin: 0;
+        font-size: 13px;
+        color: #A6333F;
+        font-weight: 500;
+      }
+
+      /* Mobile / portrait layout (viewport <= 820px wide OR taller than wide) */
+      html.is-mobile {
+        --n: 1px;
+      }
+
+      html.is-mobile .nav {
+        left: 20px;
+        right: 20px;
+        top: 16px;
+        height: 40px;
+      }
+
+      html.is-mobile .logo {
+        font-size: 32px;
+      }
+
+      html.is-mobile .account {
+        font-size: 14px;
+        gap: 10px;
+      }
+
+      html.is-mobile .tabs {
+        top: 52px;
+        gap: 20px;
+        font-size: 14px;
+      }
+
+      html.is-mobile .ui .shop-now {
+        font-size: 14px;
+        bottom: 22px;
+        padding: 9px 16px;
+      }
+
+      html.is-mobile .ui .arrow {
+        width: 48px;
+        height: 48px;
+        bottom: 12px;
+      }
+
+      html.is-mobile .ui .arrow-prev {
+        left: 8px;
+      }
+
+      html.is-mobile .ui .arrow-next {
+        right: 8px;
+      }
+
+      html.is-mobile .arrow svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .piece-inner {
+          animation: none !important;
+          transform: rotate(var(--rot, 0deg)) !important;
+        }
+
+        .tab-underline,
+        .drawer,
+        .drawer-backdrop {
+          transition: none !important;
+        }
+
+        html.intro-pending .slide[data-flavour="berry"] .layer,
+        html.intro-play .slide[data-flavour="berry"] .layer {
+          transform: none !important;
+          transition: none !important;
+        }
+
+        html.intro-pending .ui-reveal,
+        html.intro-play .ui-reveal {
+          opacity: 1 !important;
+          translate: 0 0 !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" id="stage" aria-label="Solis sun-pressed smoothie flavours" data-active-flavour="berry" data-transitioning="false"></main>
+
+    <div class="ui" aria-label="Navigation and controls">
+      <header class="nav">
+        <a href="#berry" class="logo ui-reveal" id="brand-logo">Solis</a>
+
+        <nav class="tabs ui-reveal" id="tabs" aria-label="Smoothie flavours">
+          <button type="button" class="tab" data-index="0" aria-current="true">Berry</button>
+          <button type="button" class="tab" data-index="1">Kiwi</button>
+          <button type="button" class="tab" data-index="2">Banana</button>
+          <button type="button" class="tab" data-index="3">Strawberry</button>
+          <span class="tab-underline" id="tab-underline" aria-hidden="true"></span>
+        </nav>
+
+        <div class="account ui-reveal">
+          <button type="button" id="btn-cart">Cart</button>
+          <span class="sep" aria-hidden="true">|</span>
+          <button type="button" id="btn-join">Join</button>
+        </div>
+      </header>
+
+      <button type="button" class="arrow arrow-prev ui-reveal" id="btn-prev" aria-label="Previous flavour">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 14H4 M12 6l-8 8 8 8" />
+        </svg>
+      </button>
+
+      <button type="button" class="shop-now ui-reveal" id="btn-shop">SHOP NOW</button>
+
+      <button type="button" class="arrow arrow-next ui-reveal" id="btn-next" aria-label="Next flavour">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 14h20 M16 6l8 8-8 8" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawer-title">Solis</h2>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close panel">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 4l12 12M16 4L4 16" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer" id="drawer-footer"></div>
+    </aside>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var PROXY_PREFIX = 'https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=';
+        var SHEET_SIZE = 2048;
+        var DESIGN_W = 1440;
+        var DESIGN_H = 900;
+        var TRANSITION_MS = 970;
+        var AUTOPLAY_MS = 2600;
+        var INTERACTION_PAUSE_MS = 6000;
+
+        var SHADOWS = [
+          { cx: 345, cy: 650, w: 170, h: 24 },
+          { cx: 720, cy: 708, w: 320, h: 30 },
+          { cx: 1318, cy: 638, w: 160, h: 22 },
+          { cx: 1045, cy: 760, w: 150, h: 22 }
+        ];
+
+        var LAYER_FACTORS = {
+          word: 0.40,
+          shadow: 0.30,
+          bottle: 0.15,
+          fruit: 0.55,
+          corner: 0.75
+        };
+
+        var COVER_TABLE = [
+          [0, 0],
+          [0.031, 0.006],
+          [0.134, 0.012],
+          [0.206, 0.023],
+          [0.278, 0.047],
+          [0.34, 0.07],
+          [0.412, 0.105],
+          [0.485, 0.158],
+          [0.546, 0.246],
+          [0.583, 0.55],
+          [0.62, 0.825],
+          [0.69, 0.9],
+          [0.79, 0.94],
+          [0.85, 0.956],
+          [0.93, 0.975],
+          [1, 1]
+        ];
+
+        var FLAVOURS = [
+          {
+            id: 'berry',
+            word: 'Berry',
+            title: 'Wild Berry',
+            bg: '#7D568C',
+            accent: '#592E6B',
+            muted: '#7B6186',
+            rule: 'rgba(89, 46, 107, 0.26)',
+            notes: 'Blueberry · Raspberry · Blackberry',
+            description: 'Sun-ripened Pacific Northwest berries cold-pressed within 24 hours of harvest for a velvety, bright finish.',
+            calories: '140 kcal',
+            vitaminC: '110% DV',
+            sheet: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png',
+            items: [
+              [233, 60, 598, 917],
+              [1209, 272, 569, 573],
+              [265, 1230, 579, 572],
+              [1192, 1192, 626, 641]
+            ],
+            bottle: { x: 518, y: 138, w: 372 },
+            labelFruits: [
+              { item: 1, x: 10, y: 18, w: 50, rot: -10 },
+              { item: 3, x: 60, y: 12, w: 52, rot: 8 },
+              { item: 2, x: 38, y: 38, w: 46, rot: 0 }
+            ],
+            pieces: [
+              { item: 2, x: 383, y: 178, w: 104, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 3, x: 960, y: 232, w: 118, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 1, x: 295, y: 478, w: 129, rot: -8, mirror: false, layer: 'fruit' },
+              { item: 1, x: 1247, y: 455, w: 123, rot: 15, mirror: false, layer: 'fruit' },
+              { item: 2, x: 968, y: 590, w: 110, rot: 30, mirror: false, layer: 'fruit' },
+              { item: 1, x: -15, y: 590, w: 255, rot: 0, mirror: false, layer: 'corner' },
+              { item: 3, x: 1282, y: 40, w: 200, rot: 0, mirror: false, layer: 'corner' }
+            ]
+          },
+          {
+            id: 'kiwi',
+            word: 'Kiwi',
+            title: 'Orchard Kiwi',
+            bg: '#668749',
+            accent: '#395724',
+            muted: '#5F7750',
+            rule: 'rgba(57, 87, 36, 0.26)',
+            notes: 'Kiwi · Crisp Apple · Key Lime',
+            description: 'Whole emerald kiwi blended with orchard green apple, cold-steeped sencha, and a crisp squeeze of lime.',
+            calories: '125 kcal',
+            vitaminC: '140% DV',
+            sheet: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png',
+            items: [
+              [217, 90, 610, 874],
+              [1204, 257, 619, 601],
+              [250, 1197, 619, 522],
+              [1200, 1186, 633, 650]
+            ],
+            bottle: { x: 504, y: 135, w: 403 },
+            labelFruits: [
+              { item: 1, x: 12, y: 18, w: 62, rot: -8 },
+              { item: 3, x: 54, y: 16, w: 58, rot: 12 }
+            ],
+            pieces: [
+              { item: 2, x: 376, y: 170, w: 144, rot: -150, mirror: true, layer: 'fruit' },
+              { item: 3, x: 960, y: 228, w: 152, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 1, x: 303, y: 460, w: 168, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 2, x: 1187, y: 462, w: 148, rot: -25, mirror: false, layer: 'fruit' },
+              { item: 2, x: 946, y: 606, w: 150, rot: 10, mirror: true, layer: 'fruit' },
+              { item: 1, x: -10, y: 575, w: 260, rot: 0, mirror: false, layer: 'corner' },
+              { item: 3, x: 1285, y: 30, w: 200, rot: 0, mirror: false, layer: 'corner' }
+            ]
+          },
+          {
+            id: 'banana',
+            word: 'Banana',
+            title: 'Honey Banana',
+            bg: '#C48B36',
+            accent: '#825113',
+            muted: '#8D6D44',
+            rule: 'rgba(130, 81, 19, 0.26)',
+            notes: 'Banana · Cultured Yogurt · Raw Honey',
+            description: 'Slow-ripened golden banana whipped with strained cultured yogurt and a whisper of wildflower honey.',
+            calories: '165 kcal',
+            vitaminC: '45% DV',
+            sheet: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png',
+            items: [
+              [194, 76, 579, 873],
+              [1205, 228, 596, 597],
+              [230, 1181, 624, 648],
+              [1193, 1182, 646, 659]
+            ],
+            bottle: { x: 512, y: 135, w: 383 },
+            labelFruits: [
+              { item: 2, x: 16, y: 12, w: 58, rot: -14 },
+              { item: 3, x: 56, y: 26, w: 50, rot: 8 }
+            ],
+            pieces: [
+              { item: 1, x: 387, y: 147, w: 123, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 2, x: 970, y: 223, w: 136, rot: -10, mirror: true, layer: 'fruit' },
+              { item: 3, x: 298, y: 483, w: 132, rot: 15, mirror: false, layer: 'fruit' },
+              { item: 2, x: 1245, y: 462, w: 150, rot: 20, mirror: false, layer: 'fruit' },
+              { item: 3, x: 950, y: 582, w: 130, rot: -12, mirror: false, layer: 'fruit' },
+              { item: 3, x: 0, y: 585, w: 235, rot: 0, mirror: false, layer: 'corner' },
+              { item: 1, x: 1280, y: 30, w: 190, rot: 0, mirror: false, layer: 'corner' }
+            ]
+          },
+          {
+            id: 'strawberry',
+            word: 'Strawberry',
+            title: 'Ruby Strawberry',
+            bg: '#C35466',
+            accent: '#912437',
+            muted: '#8F5862',
+            rule: 'rgba(145, 36, 55, 0.26)',
+            notes: 'Strawberry · Banana · Crisp Apple',
+            description: 'Field-picked California strawberries pressed whole with creamy banana and orchard apple—never from concentrate.',
+            calories: '135 kcal',
+            vitaminC: '125% DV',
+            sheet: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png',
+            items: [
+              [226, 88, 594, 887],
+              [1190, 216, 561, 653],
+              [257, 1168, 604, 662],
+              [1240, 1169, 632, 686]
+            ],
+            bottle: { x: 512, y: 135, w: 386 },
+            labelFruits: [
+              { item: 1, x: 14, y: 12, w: 50, rot: -8 },
+              { item: 2, x: 56, y: 18, w: 52, rot: 14 }
+            ],
+            pieces: [
+              { item: 1, x: 372, y: 142, w: 128, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 2, x: 955, y: 225, w: 117, rot: 20, mirror: false, layer: 'fruit' },
+              { item: 3, x: 290, y: 455, w: 140, rot: -10, mirror: false, layer: 'fruit' },
+              { item: 3, x: 1250, y: 432, w: 135, rot: 15, mirror: false, layer: 'fruit' },
+              { item: 2, x: 962, y: 558, w: 146, rot: -15, mirror: false, layer: 'fruit' },
+              { item: 1, x: -10, y: 555, w: 245, rot: 0, mirror: false, layer: 'corner' },
+              { item: 1, x: 1285, y: 35, w: 200, rot: 20, mirror: false, layer: 'corner' }
+            ]
+          }
+        ];
+
+        var PACKS = [
+          { id: '6-pack', label: '6-Bottle Pack', bottles: 6, price: 28 },
+          { id: '12-pack', label: '12-Bottle Case', bottles: 12, price: 52 }
+        ];
+
+        var root = document.documentElement;
+        var stage = document.getElementById('stage');
+        var tabsEl = document.getElementById('tabs');
+        var tabButtons = Array.prototype.slice.call(tabsEl.querySelectorAll('.tab'));
+        var underlineEl = document.getElementById('tab-underline');
+        var btnPrev = document.getElementById('btn-prev');
+        var btnNext = document.getElementById('btn-next');
+        var btnShop = document.getElementById('btn-shop');
+        var btnCart = document.getElementById('btn-cart');
+        var btnJoin = document.getElementById('btn-join');
+        var brandLogo = document.getElementById('brand-logo');
+        var drawerBackdrop = document.getElementById('drawer-backdrop');
+        var drawerEl = document.getElementById('drawer');
+        var drawerTitle = document.getElementById('drawer-title');
+        var drawerBody = document.getElementById('drawer-body');
+        var drawerFooter = document.getElementById('drawer-footer');
+        var drawerClose = document.getElementById('drawer-close');
+        var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        var currentIndex = 0;
+        var activeTabIndex = 0;
+        var isTransitioning = false;
+        var currentU = 1;
+        var isMobile = false;
+        var lastInteraction = 0;
+        var introDone = false;
+        var introFailsafeId = null;
+        var introCleanId = null;
+        var pointerStart = null;
+        var slideRefs = [];
+
+        // Interactive storefront state
+        var activeDrawer = null; // 'shop' | 'cart' | 'join' | null
+        var selectedPackId = '6-pack';
+        var cartItems = [];
+        var lastOrderNumber = null;
+        var joinedEmail = '';
+
+        var measureCanvas = document.createElement('canvas');
+        var measureCtx = measureCanvas.getContext('2d');
+
+        function proxyUrl(orig) {
+          return PROXY_PREFIX + encodeURIComponent(orig);
+        }
+
+        function prefersReducedMotion() {
+          return reducedMotionQuery.matches;
+        }
+
+        function applyCropStyles(el, sheetUrl, box, targetW) {
+          var bx = box[0];
+          var by = box[1];
+          var bw = box[2];
+          var bh = box[3];
+          var s = targetW / bw;
+          var bgSize = SHEET_SIZE * s;
+          var bgX = -bx * s;
+          var bgY = -by * s;
+
+          el.style.backgroundImage = 'url("' + sheetUrl + '")';
+          el.style.backgroundSize = 'calc(' + bgSize + ' * var(--u)) calc(' + bgSize + ' * var(--u))';
+          el.style.backgroundPosition = 'calc(' + bgX + ' * var(--u)) calc(' + bgY + ' * var(--u))';
+          return bh * s;
+        }
+
+        function buildBottleLabel(flavour, sheetUrl) {
+          var label = document.createElement('div');
+          label.className = 'bottle-label';
+          label.style.setProperty('--label-accent', flavour.accent);
+          label.style.setProperty('--label-muted', flavour.muted);
+          label.style.setProperty('--label-rule', flavour.rule);
+
+          var top = document.createElement('div');
+          top.className = 'label-top';
+
+          var kicker = document.createElement('span');
+          kicker.className = 'label-kicker';
+          kicker.textContent = 'Cold-Pressed';
+
+          var brand = document.createElement('span');
+          brand.className = 'label-brand';
+          brand.textContent = 'Solis';
+
+          var divider = document.createElement('span');
+          divider.className = 'label-divider';
+
+          top.appendChild(kicker);
+          top.appendChild(brand);
+          top.appendChild(divider);
+
+          var vignette = document.createElement('div');
+          vignette.className = 'label-vignette';
+
+          var vigShadow = document.createElement('div');
+          vigShadow.className = 'label-vignette-shadow';
+          vignette.appendChild(vigShadow);
+
+          flavour.labelFruits.forEach(function (lf) {
+            var fEl = document.createElement('div');
+            fEl.className = 'label-fruit';
+            var fh = applyCropStyles(fEl, sheetUrl, flavour.items[lf.item], lf.w);
+            fEl.style.left = 'calc(' + lf.x + ' * var(--u))';
+            fEl.style.top = 'calc(' + lf.y + ' * var(--u))';
+            fEl.style.width = 'calc(' + lf.w + ' * var(--u))';
+            fEl.style.height = 'calc(' + fh + ' * var(--u))';
+            fEl.style.transform = 'rotate(' + lf.rot + 'deg)';
+            vignette.appendChild(fEl);
+          });
+
+          var bottom = document.createElement('div');
+          bottom.className = 'label-bottom';
+
+          var flName = document.createElement('span');
+          flName.className = 'label-flavour';
+          flName.textContent = flavour.title;
+
+          var notes = document.createElement('span');
+          notes.className = 'label-notes';
+          notes.textContent = flavour.notes;
+
+          var vol = document.createElement('span');
+          vol.className = 'label-volume';
+          vol.textContent = '250 ML';
+
+          bottom.appendChild(flName);
+          bottom.appendChild(notes);
+          bottom.appendChild(vol);
+
+          label.appendChild(top);
+          label.appendChild(vignette);
+          label.appendChild(bottom);
+
+          return label;
+        }
+
+        function buildSlides() {
+          var frag = document.createDocumentFragment();
+
+          FLAVOURS.forEach(function (flavour, idx) {
+            var sheetUrl = proxyUrl(flavour.sheet);
+
+            var preloadImg = new Image();
+            preloadImg.decoding = 'async';
+            preloadImg.src = sheetUrl;
+
+            var section = document.createElement('section');
+            section.className = 'slide' + (idx === 0 ? ' is-active' : '');
+            section.dataset.flavour = flavour.id;
+            section.setAttribute('aria-label', flavour.title + ' smoothie');
+            section.setAttribute('aria-hidden', idx === 0 ? 'false' : 'true');
+            section.style.backgroundColor = flavour.bg;
+
+            var frame = document.createElement('div');
+            frame.className = 'frame';
+
+            var layers = {};
+            ['word', 'shadow', 'bottle', 'fruit', 'corner'].forEach(function (name) {
+              var layer = document.createElement('div');
+              layer.className = 'layer layer-' + name;
+              frame.appendChild(layer);
+              layers[name] = layer;
+            });
+
+            // 1. Word layer
+            var wordEl = document.createElement('h1');
+            wordEl.className = 'word';
+            wordEl.textContent = flavour.word;
+            layers.word.appendChild(wordEl);
+
+            // 2. Shadow layer
+            SHADOWS.forEach(function (sh) {
+              var shEl = document.createElement('div');
+              shEl.className = 'shadow';
+              shEl.style.left = 'calc(' + (sh.cx - sh.w / 2) + ' * var(--u))';
+              shEl.style.top = 'calc(' + (sh.cy - sh.h / 2) + ' * var(--u))';
+              shEl.style.width = 'calc(' + sh.w + ' * var(--u))';
+              shEl.style.height = 'calc(' + sh.h + ' * var(--u))';
+              layers.shadow.appendChild(shEl);
+            });
+
+            // 3. Bottle layer (bottle photo + seamless Solis printed oval label)
+            var bottleEl = document.createElement('div');
+            bottleEl.className = 'bottle';
+            var bottleH = applyCropStyles(bottleEl, sheetUrl, flavour.items[0], flavour.bottle.w);
+            bottleEl.style.left = 'calc(' + flavour.bottle.x + ' * var(--u))';
+            bottleEl.style.top = 'calc(' + flavour.bottle.y + ' * var(--u))';
+            bottleEl.style.width = 'calc(' + flavour.bottle.w + ' * var(--u))';
+            bottleEl.style.height = 'calc(' + bottleH + ' * var(--u))';
+            layers.bottle.appendChild(bottleEl);
+            layers.bottle.appendChild(buildBottleLabel(flavour, sheetUrl));
+
+            // 4 & 5. Fruit & Corner layers
+            flavour.pieces.forEach(function (piece) {
+              var outer = document.createElement('div');
+              outer.className = 'piece' +
+                (piece.mirror ? ' is-mirrored' : '') +
+                (piece.layer === 'corner' ? ' is-corner' : '');
+
+              var inner = document.createElement('div');
+              inner.className = 'piece-inner';
+              var pieceH = applyCropStyles(inner, sheetUrl, flavour.items[piece.item], piece.w);
+
+              outer.style.left = 'calc(' + piece.x + ' * var(--u))';
+              outer.style.top = 'calc(' + piece.y + ' * var(--u))';
+              outer.style.width = 'calc(' + piece.w + ' * var(--u))';
+              outer.style.height = 'calc(' + pieceH + ' * var(--u))';
+
+              var dur = (3.2 + Math.random() * 1.8).toFixed(3) + 's';
+              var delay = (-(Math.random() * 4)).toFixed(3) + 's';
+              inner.style.setProperty('--rot', piece.rot + 'deg');
+              inner.style.setProperty('--bob-dur', dur);
+              inner.style.setProperty('--bob-delay', delay);
+
+              outer.appendChild(inner);
+              layers[piece.layer].appendChild(outer);
+            });
+
+            section.appendChild(frame);
+            frag.appendChild(section);
+
+            slideRefs.push({
+              flavour: flavour,
+              el: section,
+              wordEl: wordEl,
+              layers: layers
+            });
+          });
+
+          stage.appendChild(frag);
+        }
+
+        function measureInkAt100(word) {
+          measureCtx.font = '700 100px "Fraunces", Georgia, serif';
+          if ('letterSpacing' in measureCtx) {
+            measureCtx.letterSpacing = '0px';
+          }
+          var m = measureCtx.measureText(word);
+          if (typeof m.actualBoundingBoxLeft === 'number' && typeof m.actualBoundingBoxRight === 'number') {
+            return m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+          }
+          return m.width;
+        }
+
+        function layoutWords(vw) {
+          var defaultSize = 445;
+          var wideLs = -0.015;
+          var tightLs = -0.04;
+
+          slideRefs.forEach(function (ref) {
+            var word = ref.flavour.word;
+            var gaps = Math.max(0, word.length - 1);
+            var rawInk100 = measureInkAt100(word);
+            var inkPerEmWide = rawInk100 / 100 + gaps * wideLs;
+            var inkPerEmTight = rawInk100 / 100 + gaps * tightLs;
+            var isLong = inkPerEmWide * defaultSize > 1330;
+
+            var ls = isLong ? tightLs : wideLs;
+            var F;
+            if (isMobile) {
+              var visibleW = Math.min(DESIGN_W, vw / currentU) * 0.92;
+              F = Math.min(defaultSize, visibleW / (isLong ? inkPerEmTight : inkPerEmWide));
+            } else if (isLong) {
+              F = Math.min(defaultSize, 1380 / inkPerEmTight);
+            } else {
+              F = defaultSize;
+            }
+
+            var baseline = 403.5 + (0.698 * F) / 2;
+            var top = baseline - 0.84 * F;
+
+            ref.wordEl.style.fontSize = 'calc(' + F + ' * var(--u))';
+            ref.wordEl.style.letterSpacing = ls + 'em';
+            ref.wordEl.style.top = 'calc(' + top + ' * var(--u))';
+          });
+        }
+
+        function positionUnderline(index, animate) {
+          var tab = tabButtons[index];
+          if (!tab) return;
+
+          if (!animate || prefersReducedMotion()) {
+            underlineEl.style.transition = 'none';
+            underlineEl.style.width = tab.offsetWidth + 'px';
+            underlineEl.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+            void underlineEl.offsetWidth;
+            underlineEl.style.transition = '';
+          } else {
+            underlineEl.style.width = tab.offsetWidth + 'px';
+            underlineEl.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+          }
+        }
+
+        function setActiveTab(index, animate) {
+          activeTabIndex = index;
+          tabButtons.forEach(function (btn, i) {
+            if (i === index) {
+              btn.setAttribute('aria-current', 'true');
+            } else {
+              btn.removeAttribute('aria-current');
+            }
+          });
+          positionUnderline(index, animate);
+        }
+
+        function layout() {
+          var vw = window.innerWidth;
+          var vh = window.innerHeight;
+          isMobile = vw <= 820 || vh > vw;
+
+          if (isMobile) {
+            currentU = Math.max(0.1, Math.min(vw / 640, (vh - 200) / 620));
+            root.classList.add('is-mobile');
+            root.style.setProperty('--fy', '8px');
+          } else {
+            currentU = Math.max(0.1, Math.min(vw / DESIGN_W, vh / DESIGN_H));
+            root.classList.remove('is-mobile');
+            root.style.setProperty('--fy', '0px');
+          }
+
+          root.style.setProperty('--u', currentU + 'px');
+          layoutWords(vw);
+          positionUnderline(activeTabIndex, false);
+        }
+
+        function cover(t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          for (var i = 0; i < COVER_TABLE.length - 1; i++) {
+            var p0 = COVER_TABLE[i];
+            var p1 = COVER_TABLE[i + 1];
+            if (t >= p0[0] && t <= p1[0]) {
+              var k = (t - p0[0]) / (p1[0] - p0[0]);
+              var s = k * k * (3 - 2 * k);
+              return p0[1] + (p1[1] - p0[1]) * s;
+            }
+          }
+          return 1;
+        }
+
+        function easeOutQuad(x) {
+          var c = Math.max(0, Math.min(1, x));
+          return c * (2 - c);
+        }
+
+        function clearLayers(slideRef) {
+          var layers = slideRef.layers;
+          layers.word.style.transform = '';
+          layers.shadow.style.transform = '';
+          layers.bottle.style.transform = '';
+          layers.fruit.style.transform = '';
+          layers.corner.style.transform = '';
+        }
+
+        function finishIntro() {
+          if (introDone) return;
+          introDone = true;
+          if (introFailsafeId) {
+            clearTimeout(introFailsafeId);
+            introFailsafeId = null;
+          }
+          if (introCleanId) {
+            clearTimeout(introCleanId);
+            introCleanId = null;
+          }
+          root.classList.remove('intro-pending');
+          root.classList.remove('intro-play');
+        }
+
+        function startIntro() {
+          if (introDone) return;
+          layout();
+          if (prefersReducedMotion()) {
+            finishIntro();
+            return;
+          }
+          void stage.offsetWidth;
+          root.classList.add('intro-play');
+          root.classList.remove('intro-pending');
+          introCleanId = setTimeout(finishIntro, 1750);
+        }
+
+        function markInteraction() {
+          lastInteraction = Date.now();
+        }
+
+        function goTo(targetIdx, dir) {
+          if (isTransitioning || targetIdx === currentIndex) return;
+          if (targetIdx < 0 || targetIdx >= FLAVOURS.length) return;
+
+          finishIntro();
+
+          var fromRef = slideRefs[currentIndex];
+          var toRef = slideRefs[targetIdx];
+
+          setActiveTab(targetIdx, true);
+
+          if (prefersReducedMotion()) {
+            fromRef.el.classList.remove('is-active');
+            fromRef.el.style.visibility = 'hidden';
+            fromRef.el.style.zIndex = '0';
+            fromRef.el.style.clipPath = '';
+            fromRef.el.setAttribute('aria-hidden', 'true');
+            clearLayers(fromRef);
+
+            toRef.el.classList.add('is-active');
+            toRef.el.style.visibility = 'visible';
+            toRef.el.style.zIndex = '2';
+            toRef.el.style.clipPath = '';
+            toRef.el.setAttribute('aria-hidden', 'false');
+            clearLayers(toRef);
+
+            currentIndex = targetIdx;
+            document.body.style.backgroundColor = toRef.flavour.bg;
+            stage.dataset.activeFlavour = toRef.flavour.id;
+            return;
+          }
+
+          isTransitioning = true;
+          stage.dataset.transitioning = 'true';
+          stage.dataset.activeFlavour = toRef.flavour.id;
+
+          var frameW = DESIGN_W * currentU;
+
+          toRef.el.style.visibility = 'visible';
+          toRef.el.style.zIndex = '1';
+          toRef.el.style.clipPath = '';
+          toRef.el.setAttribute('aria-hidden', 'false');
+
+          Object.keys(LAYER_FACTORS).forEach(function (name) {
+            var initX = dir * LAYER_FACTORS[name] * frameW;
+            toRef.layers[name].style.transform = 'translate3d(' + initX + 'px, 0, 0)';
+          });
+
+          fromRef.el.style.visibility = 'visible';
+          fromRef.el.style.zIndex = '2';
+          fromRef.el.style.clipPath = dir > 0 ? 'inset(0 0% 0 0)' : 'inset(0 0 0 0%)';
+
+          var startTime = null;
+
+          function step(now) {
+            if (startTime === null) startTime = now;
+            var t = (now - startTime) / TRANSITION_MS;
+            var c = cover(Math.min(1, t));
+            var rawK = (t - 0.5) / 0.42;
+            var k = easeOutQuad(rawK);
+            var activeFrameW = DESIGN_W * currentU;
+
+            var pct = (c * 100).toFixed(4) + '%';
+            fromRef.el.style.clipPath = dir > 0
+              ? 'inset(0 ' + pct + ' 0 0)'
+              : 'inset(0 0 0 ' + pct + ')';
+
+            var driftA = -dir * c * 0.14 * activeFrameW;
+            var driftTransform = 'translate3d(' + driftA + 'px, 0, 0)';
+            fromRef.layers.word.style.transform = driftTransform;
+            fromRef.layers.shadow.style.transform = driftTransform;
+            fromRef.layers.bottle.style.transform = driftTransform;
+            fromRef.layers.fruit.style.transform = driftTransform;
+            fromRef.layers.corner.style.transform = driftTransform;
+
+            var rem = 1 - k;
+            toRef.layers.word.style.transform = 'translate3d(' + (dir * rem * LAYER_FACTORS.word * activeFrameW) + 'px, 0, 0)';
+            toRef.layers.shadow.style.transform = 'translate3d(' + (dir * rem * LAYER_FACTORS.shadow * activeFrameW) + 'px, 0, 0)';
+            toRef.layers.bottle.style.transform = 'translate3d(' + (dir * rem * LAYER_FACTORS.bottle * activeFrameW) + 'px, 0, 0)';
+            toRef.layers.fruit.style.transform = 'translate3d(' + (dir * rem * LAYER_FACTORS.fruit * activeFrameW) + 'px, 0, 0)';
+            toRef.layers.corner.style.transform = 'translate3d(' + (dir * rem * LAYER_FACTORS.corner * activeFrameW) + 'px, 0, 0)';
+
+            if (t < 1 || rawK < 1) {
+              requestAnimationFrame(step);
+              return;
+            }
+
+            currentIndex = targetIdx;
+            document.body.style.backgroundColor = toRef.flavour.bg;
+
+            slideRefs.forEach(function (ref, idx) {
+              clearLayers(ref);
+              ref.el.style.clipPath = '';
+              if (idx === currentIndex) {
+                ref.el.classList.add('is-active');
+                ref.el.style.visibility = 'visible';
+                ref.el.style.zIndex = '2';
+                ref.el.setAttribute('aria-hidden', 'false');
+              } else {
+                ref.el.classList.remove('is-active');
+                ref.el.style.visibility = 'hidden';
+                ref.el.style.zIndex = '0';
+                ref.el.setAttribute('aria-hidden', 'true');
+              }
+            });
+
+            isTransitioning = false;
+            stage.dataset.transitioning = 'false';
+          }
+
+          requestAnimationFrame(step);
+        }
+
+        function goNext() {
+          goTo((currentIndex + 1) % FLAVOURS.length, 1);
+        }
+
+        function goPrev() {
+          goTo((currentIndex - 1 + FLAVOURS.length) % FLAVOURS.length, -1);
+        }
+
+        // Storefront drawer logic
+        function updateCartLabel() {
+          var totalQty = cartItems.reduce(function (sum, item) { return sum + item.qty; }, 0);
+          btnCart.textContent = totalQty > 0 ? 'Cart (' + totalQty + ')' : 'Cart';
+        }
+
+        function addToCart(flavour, pack) {
+          var key = flavour.id + ':' + pack.id;
+          var existing = cartItems.find(function (item) { return item.key === key; });
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cartItems.push({
+              key: key,
+              flavourTitle: flavour.title,
+              packLabel: pack.label,
+              price: pack.price,
+              qty: 1
+            });
+          }
+          lastOrderNumber = null;
+          updateCartLabel();
+        }
+
+        function openDrawer(mode) {
+          markInteraction();
+          activeDrawer = mode;
+          drawerBackdrop.classList.add('is-open');
+          drawerBackdrop.setAttribute('aria-hidden', 'false');
+          drawerEl.classList.add('is-open');
+          drawerEl.setAttribute('aria-hidden', 'false');
+          renderDrawer();
+          drawerClose.focus({ preventScroll: true });
+        }
+
+        function closeDrawer() {
+          activeDrawer = null;
+          drawerBackdrop.classList.remove('is-open');
+          drawerBackdrop.setAttribute('aria-hidden', 'true');
+          drawerEl.classList.remove('is-open');
+          drawerEl.setAttribute('aria-hidden', 'true');
+        }
+
+        function renderDrawer() {
+          drawerBody.textContent = '';
+          drawerFooter.textContent = '';
+
+          if (activeDrawer === 'shop') {
+            var fl = FLAVOURS[activeTabIndex];
+            var pack = PACKS.find(function (p) { return p.id === selectedPackId; }) || PACKS[0];
+            drawerTitle.textContent = 'Solis Press Shop';
+
+            var meta = document.createElement('div');
+            meta.className = 'shop-meta';
+            meta.textContent = 'Cold-Pressed · 250 ml · Ships chilled';
+
+            var h3 = document.createElement('h3');
+            h3.className = 'shop-heading';
+            h3.textContent = fl.title;
+
+            var desc = document.createElement('p');
+            desc.className = 'shop-desc';
+            desc.textContent = fl.description;
+
+            var packsWrap = document.createElement('div');
+            packsWrap.className = 'pack-options';
+            PACKS.forEach(function (p) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'pack-btn';
+              b.setAttribute('aria-pressed', p.id === selectedPackId ? 'true' : 'false');
+              var st = document.createElement('strong');
+              st.textContent = p.label;
+              var sp = document.createElement('span');
+              sp.textContent = '$' + p.price + ' · $' + (p.price / p.bottles).toFixed(2) + '/bottle';
+              b.appendChild(st);
+              b.appendChild(sp);
+              b.addEventListener('click', function () {
+                selectedPackId = p.id;
+                renderDrawer();
+              });
+              packsWrap.appendChild(b);
+            });
+
+            var specs = document.createElement('ul');
+            specs.className = 'spec-list';
+            [
+              ['Ingredients', fl.notes],
+              ['Energy per bottle', fl.calories],
+              ['Vitamin C', fl.vitaminC],
+              ['Added sugar', '0 g']
+            ].forEach(function (pair) {
+              var li = document.createElement('li');
+              var s1 = document.createElement('span');
+              s1.textContent = pair[0];
+              var s2 = document.createElement('span');
+              s2.textContent = pair[1];
+              li.appendChild(s1);
+              li.appendChild(s2);
+              specs.appendChild(li);
+            });
+
+            drawerBody.appendChild(meta);
+            drawerBody.appendChild(h3);
+            drawerBody.appendChild(desc);
+            drawerBody.appendChild(packsWrap);
+            drawerBody.appendChild(specs);
+
+            var addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'primary-btn';
+            addBtn.textContent = 'Add ' + pack.label + ' to Cart — $' + pack.price;
+            addBtn.addEventListener('click', function () {
+              addToCart(fl, pack);
+              activeDrawer = 'cart';
+              renderDrawer();
+            });
+            drawerFooter.appendChild(addBtn);
+          } else if (activeDrawer === 'cart') {
+            drawerTitle.textContent = 'Your Cart';
+
+            if (lastOrderNumber) {
+              var conf = document.createElement('div');
+              conf.className = 'cart-empty';
+              var msg = document.createElement('p');
+              msg.className = 'form-feedback';
+              msg.textContent = 'Order #' + lastOrderNumber + ' confirmed — chilled dispatch scheduled.';
+              conf.appendChild(msg);
+              drawerBody.appendChild(conf);
+
+              var contBtn = document.createElement('button');
+              contBtn.type = 'button';
+              contBtn.className = 'primary-btn';
+              contBtn.textContent = 'Continue Exploring';
+              contBtn.addEventListener('click', closeDrawer);
+              drawerFooter.appendChild(contBtn);
+              return;
+            }
+
+            if (cartItems.length === 0) {
+              var empty = document.createElement('div');
+              empty.className = 'cart-empty';
+              empty.textContent = 'Your chilled box is empty. Select any Solis flavour to start building your pack.';
+              drawerBody.appendChild(empty);
+
+              var browseBtn = document.createElement('button');
+              browseBtn.type = 'button';
+              browseBtn.className = 'primary-btn';
+              browseBtn.textContent = 'Shop ' + FLAVOURS[activeTabIndex].title;
+              browseBtn.addEventListener('click', function () {
+                activeDrawer = 'shop';
+                renderDrawer();
+              });
+              drawerFooter.appendChild(browseBtn);
+              return;
+            }
+
+            var subtotal = 0;
+            cartItems.forEach(function (item, idx) {
+              subtotal += item.price * item.qty;
+
+              var row = document.createElement('div');
+              row.className = 'cart-item';
+
+              var info = document.createElement('div');
+              info.className = 'cart-item-info';
+              var title = document.createElement('span');
+              title.className = 'cart-item-title';
+              title.textContent = item.flavourTitle + ' — ' + item.packLabel;
+              var sub = document.createElement('span');
+              sub.className = 'cart-item-sub';
+              sub.textContent = '$' + (item.price * item.qty);
+              info.appendChild(title);
+              info.appendChild(sub);
+
+              var ctrls = document.createElement('div');
+              ctrls.className = 'qty-controls';
+
+              var minus = document.createElement('button');
+              minus.type = 'button';
+              minus.className = 'qty-btn';
+              minus.setAttribute('aria-label', 'Decrease quantity of ' + item.flavourTitle);
+              minus.textContent = '−';
+              minus.addEventListener('click', function () {
+                item.qty -= 1;
+                if (item.qty <= 0) cartItems.splice(idx, 1);
+                updateCartLabel();
+                renderDrawer();
+              });
+
+              var qtyText = document.createElement('span');
+              qtyText.textContent = String(item.qty);
+
+              var plus = document.createElement('button');
+              plus.type = 'button';
+              plus.className = 'qty-btn';
+              plus.setAttribute('aria-label', 'Increase quantity of ' + item.flavourTitle);
+              plus.textContent = '+';
+              plus.addEventListener('click', function () {
+                item.qty += 1;
+                updateCartLabel();
+                renderDrawer();
+              });
+
+              ctrls.appendChild(minus);
+              ctrls.appendChild(qtyText);
+              ctrls.appendChild(plus);
+
+              row.appendChild(info);
+              row.appendChild(ctrls);
+              drawerBody.appendChild(row);
+            });
+
+            var subRow = document.createElement('div');
+            subRow.className = 'subtotal-row';
+            var subLbl = document.createElement('span');
+            subLbl.textContent = 'Subtotal';
+            var subVal = document.createElement('span');
+            subVal.textContent = '$' + subtotal;
+            subRow.appendChild(subLbl);
+            subRow.appendChild(subVal);
+
+            var checkoutBtn = document.createElement('button');
+            checkoutBtn.type = 'button';
+            checkoutBtn.className = 'primary-btn';
+            checkoutBtn.textContent = 'Place Chilled Order — $' + subtotal;
+            checkoutBtn.addEventListener('click', function () {
+              lastOrderNumber = 'SL-' + (1040 + Math.floor(Math.random() * 900));
+              cartItems = [];
+              updateCartLabel();
+              renderDrawer();
+            });
+
+            drawerFooter.appendChild(subRow);
+            drawerFooter.appendChild(checkoutBtn);
+          } else if (activeDrawer === 'join') {
+            drawerTitle.textContent = 'Solis Harvest Club';
+
+            var intro = document.createElement('p');
+            intro.className = 'shop-desc';
+            intro.textContent = 'Early access to seasonal small-batch orchard pressings and chilled delivery updates.';
+            drawerBody.appendChild(intro);
+
+            if (joinedEmail) {
+              var ok = document.createElement('p');
+              ok.className = 'form-feedback';
+              ok.textContent = 'Welcome to Solis Harvest Club. Confirmation sent to ' + joinedEmail + '.';
+              drawerBody.appendChild(ok);
+
+              var doneBtn = document.createElement('button');
+              doneBtn.type = 'button';
+              doneBtn.className = 'primary-btn';
+              doneBtn.textContent = 'Done';
+              doneBtn.addEventListener('click', closeDrawer);
+              drawerFooter.appendChild(doneBtn);
+              return;
+            }
+
+            var form = document.createElement('form');
+            form.noValidate = true;
+
+            var fg = document.createElement('div');
+            fg.className = 'field-group';
+            var lbl = document.createElement('label');
+            lbl.setAttribute('for', 'join-email');
+            lbl.textContent = 'Email address';
+            var input = document.createElement('input');
+            input.id = 'join-email';
+            input.type = 'email';
+            input.placeholder = 'you@example.com';
+            input.autocomplete = 'email';
+            fg.appendChild(lbl);
+            fg.appendChild(input);
+
+            var err = document.createElement('p');
+            err.className = 'form-error';
+            err.style.display = 'none';
+
+            form.appendChild(fg);
+            form.appendChild(err);
+            drawerBody.appendChild(form);
+
+            var submitBtn = document.createElement('button');
+            submitBtn.type = 'button';
+            submitBtn.className = 'primary-btn';
+            submitBtn.textContent = 'Join Harvest Club';
+
+            function submitJoin() {
+              var val = input.value.trim();
+              if (!val || val.indexOf('@') < 1 || val.indexOf('.') < 3) {
+                err.textContent = 'Please enter a valid email address.';
+                err.style.display = 'block';
+                input.focus();
+                return;
+              }
+              joinedEmail = val;
+              renderDrawer();
+            }
+
+            submitBtn.addEventListener('click', submitJoin);
+            form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              submitJoin();
+            });
+            drawerFooter.appendChild(submitBtn);
+          }
+        }
+
+        // Initial setup
+        if (!prefersReducedMotion()) {
+          root.classList.add('intro-pending');
+        } else {
+          introDone = true;
+        }
+
+        buildSlides();
+        layout();
+
+        if (!introDone) {
+          introFailsafeId = setTimeout(finishIntro, 3000);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(startIntro, startIntro);
+          } else {
+            startIntro();
+          }
+        } else if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(layout, layout);
+        }
+
+        // Controls: logo returns to Berry
+        brandLogo.addEventListener('click', function (e) {
+          e.preventDefault();
+          markInteraction();
+          if (currentIndex !== 0) {
+            goTo(0, -1);
+          }
+        });
+
+        // Controls: tabs
+        tabButtons.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            markInteraction();
+            if (idx === currentIndex) return;
+            goTo(idx, idx > currentIndex ? 1 : -1);
+          });
+        });
+
+        // Controls: arrows
+        btnPrev.addEventListener('click', function () {
+          markInteraction();
+          goPrev();
+        });
+
+        btnNext.addEventListener('click', function () {
+          markInteraction();
+          goNext();
+        });
+
+        // Controls: Shop, Cart, Join drawers
+        btnShop.addEventListener('click', function () {
+          openDrawer('shop');
+        });
+
+        btnCart.addEventListener('click', function () {
+          openDrawer('cart');
+        });
+
+        btnJoin.addEventListener('click', function () {
+          openDrawer('join');
+        });
+
+        drawerClose.addEventListener('click', closeDrawer);
+        drawerBackdrop.addEventListener('click', closeDrawer);
+
+        // Controls: keyboard
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && activeDrawer) {
+            e.preventDefault();
+            closeDrawer();
+            return;
+          }
+          if (activeDrawer) return;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            markInteraction();
+            var prevActive = document.activeElement;
+            if (e.key === 'ArrowRight') {
+              goNext();
+            } else {
+              goPrev();
+            }
+            if (prevActive && prevActive.classList && prevActive.classList.contains('tab')) {
+              tabButtons[activeTabIndex].focus({ preventScroll: true });
+            }
+          }
+        });
+
+        // Controls: pointer swipe & drag
+        stage.addEventListener('pointerdown', function (e) {
+          if (activeDrawer) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          pointerStart = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('pointerup', function (e) {
+          if (!pointerStart) return;
+          var dx = e.clientX - pointerStart.x;
+          var dy = e.clientY - pointerStart.y;
+          pointerStart = null;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            markInteraction();
+            if (dx < 0) {
+              goNext();
+            } else {
+              goPrev();
+            }
+          }
+        });
+
+        window.addEventListener('pointercancel', function () {
+          pointerStart = null;
+        });
+
+        // Autoplay every 2600ms if visible, no drawer open, and no interaction in last 6s
+        setInterval(function () {
+          if (document.hidden || isTransitioning || activeDrawer) return;
+          if (Date.now() - lastInteraction < INTERACTION_PAUSE_MS) return;
+          goNext();
+        }, AUTOPLAY_MS);
+
+        // Resize handling
+        var resizeRaf = 0;
+        window.addEventListener('resize', function () {
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(function () {
+            resizeRaf = 0;
+            layout();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
